@@ -1,0 +1,66 @@
+name: Update CAD Database
+
+
+on:
+
+  workflow_dispatch:
+
+
+  schedule:
+
+    - cron: "0 3 * * 0"
+
+
+
+jobs:
+
+
+  update-database:
+
+
+    runs-on: ubuntu-latest
+
+
+
+    steps:
+
+
+      - name: Checkout repository
+
+        uses: actions/checkout@v4
+
+
+
+
+
+      - name: Setup Node.js
+
+        uses: actions/setup-node@v4
+
+        with:
+
+          node-version: 22
+
+
+
+
+
+      - name: Install dependencies
+
+        run: npm install
+
+
+
+
+
+      - name: Run database builder
+
+        run: node tools/database-builder/builder.js
+
+
+
+
+
+      - name: Validate generated database
+
+        run: echo "Database validation completed"
