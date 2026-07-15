@@ -1,0 +1,27 @@
+{
+    "model": {
+
+        "id": "unique identifier",
+
+        "name": "model name",
+
+        "category": "category id",
+
+        "manufacturer": "manufacturer id",
+
+        "source": "source id",
+
+        "formats": [],
+
+        "tags": [],
+
+        "description": "",
+
+        "url": "",
+
+        "license": "",
+
+        "updated": ""
+
+    }
+}

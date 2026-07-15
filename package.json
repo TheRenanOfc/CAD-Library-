@@ -1,0 +1,20 @@
+{
+    "name": "cad-library",
+
+    "version": "1.0.0",
+
+    "type": "module",
+
+    "dependencies": {
+
+        "fs-extra": "^11.2.0"
+
+    },
+
+    "scripts": {
+
+        "build-database":
+        "node tools/database-builder/builder.js"
+
+    }
+}

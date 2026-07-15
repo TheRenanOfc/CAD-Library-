@@ -1,0 +1,59 @@
+/*
+=========================================
+CAD-Library
+Global Variables
+=========================================
+*/
+
+
+:root{
+
+
+    /* Colors */
+
+
+    --primary:#2563eb;
+
+    --primary-dark:#1d4ed8;
+
+
+    --background:#f5f7fb;
+
+    --surface:#ffffff;
+
+
+    --border:#d8e0ea;
+
+
+    --text:#1f2937;
+
+    --text-secondary:#64748b;
+
+
+
+    /* Layout */
+
+
+    --container-width:1500px;
+
+
+    --sidebar-width:280px;
+
+
+
+    /* Effects */
+
+
+    --radius:12px;
+
+
+    --shadow:
+
+    0 8px 24px rgba(15,23,42,.08);
+
+
+
+    --transition:.2s ease;
+
+
+}

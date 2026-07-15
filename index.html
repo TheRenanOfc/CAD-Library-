@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CAD-Library</title>
+
+    <meta 
+        name="description"
+        content="CAD-Library - Engineering CAD model search platform."
+    >
+
+    <!-- CSS -->
+
+    <link rel="stylesheet" href="css/reset.css">
+
+    <link rel="stylesheet" href="css/variables.css">
+
+    <link rel="stylesheet" href="css/layout.css">
+
+    <link rel="stylesheet" href="css/app.css">
+
+    <link rel="stylesheet" href="css/components.css">
+
+</head>
+
+
+<body>
+
+
+<header id="header">
+
+    <div class="container">
+
+        <h1>
+            CAD-Library
+        </h1>
+
+        <p>
+            Engineering CAD Search Platform
+        </p>
+
+    </div>
+
+</header>
+
+
+
+<main>
+
+
+<div class="container main-layout">
+
+
+    <!-- SIDEBAR -->
+
+    <aside id="sidebar">
+
+
+        <section>
+
+            <h2>
+                Categories
+            </h2>
+
+            <div id="category-list"></div>
+
+        </section>
+
+
+
+        <section>
+
+            <h2>
+                Manufacturers
+            </h2>
+
+            <div id="manufacturer-list"></div>
+
+        </section>
+
+
+
+        <section>
+
+            <h2>
+                Sources
+            </h2>
+
+            <div id="source-list"></div>
+
+        </section>
+
+
+
+        <section>
+
+            <h2>
+                Formats
+            </h2>
+
+            <div id="format-list"></div>
+
+        </section>
+
+
+    </aside>
+
+
+
+
+    <!-- CONTENT -->
+
+
+    <section id="content">
+
+
+
+        <div id="toolbar">
+
+
+            <input
+
+                id="search-input"
+
+                type="search"
+
+                placeholder="Search CAD models..."
+
+            >
+
+
+
+            <button id="clear-search">
+
+                Clear
+
+            </button>
+
+
+
+        </div>
+
+
+
+
+
+        <div id="status">
+
+
+            <span id="result-count">
+
+                0 models
+
+            </span>
+
+
+        </div>
+
+
+
+
+
+        <section id="results">
+
+
+        </section>
+
+
+
+    </section>
+
+
+
+</div>
+
+
+</main>
+
+
+
+
+<footer id="footer">
+
+
+<div class="container">
+
+
+<p>
+
+CAD-Library © 2026
+
+</p>
+
+
+<p>
+
+Indexes public CAD resources and redirects users to original sources.
+
+</p>
+
+
+</div>
+
+
+</footer>
+
+<script src="js/core/config.js"></script>
+<script src="js/core/state.js"></script>
+<script src="js/core/loader.js"></script>
+<script src="js/core/databaseValidator.js"></script>
+
+
+<script src="js/search/ranking.js"></script>
+<script src="js/search/aliases.js"></script>
+<script src="js/search/searchEngine.js"></script>
+<script src="js/search/filters.js"></script>
+
+
+<script src="js/ui/cards.js"></script>
+<script src="js/ui/renderer.js"></script>
+<script src="js/ui/sidebar.js"></script>
+<script src="js/ui/toolbar.js"></script>
+
+
+<script src="js/core/app.js"></script>
+
+</body>
+
+
+</html>

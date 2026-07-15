@@ -1,0 +1,36 @@
+[
+    {
+        "id":"manufacturer",
+
+        "name":"Manufacturer",
+
+        "priority":100
+    },
+
+
+    {
+        "id":"traceparts",
+
+        "name":"TraceParts",
+
+        "priority":80
+    },
+
+
+    {
+        "id":"grabcad",
+
+        "name":"GrabCAD",
+
+        "priority":60
+    },
+
+
+    {
+        "id":"local",
+
+        "name":"Local Database",
+
+        "priority":10
+    }
+]

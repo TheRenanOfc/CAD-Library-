@@ -1,0 +1,31 @@
+[
+    {
+        "id":"skf",
+        "name":"SKF"
+    },
+
+    {
+        "id":"bosch-rexroth",
+        "name":"Bosch Rexroth"
+    },
+
+    {
+        "id":"festo",
+        "name":"Festo"
+    },
+
+    {
+        "id":"smc",
+        "name":"SMC"
+    },
+
+    {
+        "id":"misumi",
+        "name":"MISUMI"
+    },
+
+    {
+        "id":"generic",
+        "name":"Generic"
+    }
+]

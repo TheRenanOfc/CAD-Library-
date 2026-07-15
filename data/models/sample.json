@@ -1,0 +1,61 @@
+[
+    {
+        "id":1,
+
+        "name":"608ZZ Ball Bearing",
+
+        "category":"bearing",
+
+        "manufacturer":"skf",
+
+        "source":"grabcad",
+
+        "formats":[
+            "step",
+            "sldprt"
+        ],
+
+        "description":
+        "Deep groove ball bearing 608ZZ.",
+
+        "tags":[
+            "608",
+            "bearing",
+            "ball",
+            "roller"
+        ],
+
+        "url":
+        "https://grabcad.com/library"
+    },
+
+
+    {
+        "id":2,
+
+        "name":"NEMA 17 Stepper Motor",
+
+        "category":"motor",
+
+        "manufacturer":"generic",
+
+        "source":"traceparts",
+
+        "formats":[
+            "step",
+            "sldasm"
+        ],
+
+        "description":
+        "Standard NEMA 17 stepper motor model.",
+
+        "tags":[
+            "motor",
+            "stepper",
+            "nema17"
+        ],
+
+        "url":
+        "https://www.traceparts.com"
+    }
+]

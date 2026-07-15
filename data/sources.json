@@ -1,0 +1,29 @@
+[
+    {
+        "id": "grabcad",
+        "name": "GrabCAD",
+        "type": "Community",
+        "website": "https://grabcad.com"
+    },
+
+    {
+        "id": "traceparts",
+        "name": "TraceParts",
+        "type": "Library",
+        "website": "https://www.traceparts.com"
+    },
+
+    {
+        "id": "3dcontentcentral",
+        "name": "3D ContentCentral",
+        "type": "Library",
+        "website": "https://www.3dcontentcentral.com"
+    },
+
+    {
+        "id": "misumi",
+        "name": "MISUMI",
+        "type": "Manufacturer",
+        "website": "https://us.misumi-ec.com"
+    }
+]

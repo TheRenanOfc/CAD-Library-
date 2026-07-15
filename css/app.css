@@ -1,0 +1,127 @@
+/*
+=========================================
+CAD-Library
+Application Components
+=========================================
+*/
+
+
+/*
+==============================
+TOOLBAR
+==============================
+*/
+
+
+#toolbar{
+
+    display:flex;
+
+    gap:15px;
+
+    background:var(--surface);
+
+    padding:20px;
+
+    border-radius:var(--radius);
+
+    border:1px solid var(--border);
+
+    box-shadow:var(--shadow);
+
+}
+
+
+
+#search-input{
+
+    flex:1;
+
+    padding:14px 18px;
+
+    border-radius:10px;
+
+    border:
+
+        1px solid var(--border);
+
+    outline:none;
+
+}
+
+
+
+#search-input:focus{
+
+    border-color:var(--primary);
+
+}
+
+
+
+#clear-search{
+
+    background:var(--primary);
+
+    color:white;
+
+    border:none;
+
+    border-radius:10px;
+
+    padding:0 25px;
+
+    cursor:pointer;
+
+    transition:var(--transition);
+
+}
+
+
+
+#clear-search:hover{
+
+    background:var(--primary-dark);
+
+}
+
+
+
+
+/*
+==============================
+STATUS
+==============================
+*/
+
+
+#status{
+
+    color:var(--text-secondary);
+
+}
+
+
+
+/*
+==============================
+RESULTS
+==============================
+*/
+
+
+#results{
+
+    display:grid;
+
+    grid-template-columns:
+
+        repeat(
+            auto-fill,
+            minmax(320px,1fr)
+        );
+
+
+    gap:20px;
+
+}

@@ -1,0 +1,33 @@
+{
+    "bearing":[
+        "rolamento",
+        "ball bearing",
+        "deep groove bearing",
+        "608",
+        "608zz",
+        "608-2rs"
+    ],
+
+
+    "screw":[
+        "parafuso",
+        "bolt",
+        "fastener",
+        "fixador"
+    ],
+
+
+    "motor":[
+        "engine",
+        "servo",
+        "stepper",
+        "nema"
+    ],
+
+
+    "gear":[
+        "engrenagem",
+        "cog",
+        "transmission gear"
+    ]
+}

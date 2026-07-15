@@ -1,0 +1,41 @@
+[
+    {
+        "id":"bearing",
+        "name":"Bearings"
+    },
+
+    {
+        "id":"fastener",
+        "name":"Fasteners"
+    },
+
+    {
+        "id":"motor",
+        "name":"Motors"
+    },
+
+    {
+        "id":"linear-motion",
+        "name":"Linear Motion"
+    },
+
+    {
+        "id":"gear",
+        "name":"Gears"
+    },
+
+    {
+        "id":"profile",
+        "name":"Profiles"
+    },
+
+    {
+        "id":"pneumatic",
+        "name":"Pneumatic"
+    },
+
+    {
+        "id":"hydraulic",
+        "name":"Hydraulic"
+    }
+]

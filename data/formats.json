@@ -1,0 +1,31 @@
+[
+    {
+        "id":"step",
+        "name":"STEP"
+    },
+
+    {
+        "id":"sldprt",
+        "name":"SolidWorks Part"
+    },
+
+    {
+        "id":"sldasm",
+        "name":"SolidWorks Assembly"
+    },
+
+    {
+        "id":"iges",
+        "name":"IGES"
+    },
+
+    {
+        "id":"stl",
+        "name":"STL"
+    },
+
+    {
+        "id":"parasolid",
+        "name":"Parasolid"
+    }
+]

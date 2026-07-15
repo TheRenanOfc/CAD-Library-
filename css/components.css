@@ -1,0 +1,270 @@
+/*
+=========================================
+CAD-Library
+Cards Components
+=========================================
+*/
+
+
+.cad-card{
+
+    background:var(--surface);
+
+    border:1px solid var(--border);
+
+    border-radius:var(--radius);
+
+    padding:22px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:15px;
+
+    box-shadow:var(--shadow);
+
+    transition:var(--transition);
+
+}
+
+
+
+.cad-card:hover{
+
+    transform:translateY(-5px);
+
+    border-color:var(--primary);
+
+}
+
+
+
+.cad-card h3{
+
+    font-size:1.15rem;
+
+    color:var(--text);
+
+}
+
+
+
+.cad-card p{
+
+    color:var(--text-secondary);
+
+    line-height:1.5;
+
+}
+
+
+
+/*
+==============================
+CARD INFORMATION
+==============================
+*/
+
+
+.card-info,
+.card-formats{
+
+    display:flex;
+
+    flex-wrap:wrap;
+
+    gap:8px;
+
+}
+
+
+
+.card-info span,
+.card-formats span{
+
+    background:#edf3ff;
+
+    color:var(--primary);
+
+    padding:5px 10px;
+
+    border-radius:999px;
+
+    font-size:.8rem;
+
+}
+
+
+
+/*
+==============================
+BUTTON
+==============================
+*/
+
+
+.card-button{
+
+    margin-top:auto;
+
+    text-align:center;
+
+    padding:12px;
+
+    background:var(--primary);
+
+    color:white;
+
+    border-radius:10px;
+
+    transition:var(--transition);
+
+}
+
+
+
+.card-button:hover{
+
+    background:var(--primary-dark);
+
+}
+
+/*
+==============================
+SIDEBAR BUTTONS
+==============================
+*/
+
+
+#sidebar button{
+
+    width:100%;
+
+    text-align:left;
+
+    padding:9px 12px;
+
+    margin-bottom:5px;
+
+    background:transparent;
+
+    border:none;
+
+    border-radius:8px;
+
+    cursor:pointer;
+
+    color:var(--text);
+
+    transition:var(--transition);
+
+}
+
+
+
+#sidebar button:hover{
+
+    background:#edf3ff;
+
+    color:var(--primary);
+
+}
+
+/*
+==============================
+EMPTY STATE
+==============================
+*/
+
+
+#results p{
+
+    background:var(--surface);
+
+    border:1px solid var(--border);
+
+    border-radius:var(--radius);
+
+    padding:30px;
+
+    text-align:center;
+
+    color:var(--text-secondary);
+
+}
+
+/*
+==============================
+RESPONSIVE
+==============================
+*/
+
+
+@media(max-width:900px){
+
+
+    .main-layout{
+
+        grid-template-columns:1fr;
+
+    }
+
+
+
+    #sidebar{
+
+        order:2;
+
+    }
+
+
+}
+
+
+
+@media(max-width:600px){
+
+
+    .container{
+
+        padding:0 15px;
+
+    }
+
+
+
+    #toolbar{
+
+        flex-direction:column;
+
+    }
+
+
+
+    #clear-search{
+
+        height:45px;
+
+    }
+
+
+}
+
+/*
+==============================
+ACTIVE FILTER
+==============================
+*/
+
+
+.active-filter{
+
+
+    background:var(--primary) !important;
+
+
+    color:white !important;
+
+
+}
