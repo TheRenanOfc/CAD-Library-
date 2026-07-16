@@ -5,69 +5,80 @@ Filters
 =========================================
 */
 
-
 function applyFilters(models){
 
+    const filters =
+        window.state.filters;
 
     return models.filter(model=>{
 
-
-        const filter =
-            STATE.filters;
-
-
-
         if(
-            filter.category &&
-            model.category !== filter.category
+            filters.category &&
+            model.category !== filters.category
         ){
-
             return false;
-
         }
 
-
-
         if(
-            filter.manufacturer &&
-            model.manufacturer !== filter.manufacturer
+            filters.manufacturer &&
+            model.manufacturer !== filters.manufacturer
         ){
-
             return false;
-
         }
 
-
-
         if(
-            filter.source &&
-            model.source !== filter.source
+            filters.source &&
+            model.source !== filters.source
         ){
-
             return false;
-
         }
 
-
-
         if(
-            filter.format &&
-            !model.formats.includes(
-                filter.format
+            filters.format &&
+            !(model.formats || []).includes(
+                filters.format
             )
         ){
-
             return false;
-
         }
-
-
 
         return true;
 
-
     });
 
+    if(
+    filter.material &&
+    model.material !== filter.material
+){
 
+    return false;
 
 }
+
+
+
+if(
+    filter.standard &&
+    model.standard !== filter.standard
+){
+
+    return false;
+
+}
+
+
+
+if(
+    filter.software &&
+    !model.cad.software.includes(
+        filter.software
+    )
+){
+
+    return false;
+
+}
+}
+
+window.applyFilters =
+    applyFilters;

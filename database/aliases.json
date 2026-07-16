@@ -1,33 +1,43 @@
 {
-    "bearing":[
-        "rolamento",
+    "bearing": [
+        "bearing",
         "ball bearing",
-        "deep groove bearing",
-        "608",
-        "608zz",
-        "608-2rs"
+        "roller bearing",
+        "rolamento",
+        "rolamentos"
     ],
 
-
-    "screw":[
-        "parafuso",
+    "bolt": [
         "bolt",
-        "fastener",
-        "fixador"
+        "parafuso",
+        "screw",
+        "hex bolt"
     ],
 
+    "nut": [
+        "nut",
+        "porca"
+    ],
 
-    "motor":[
-        "engine",
+    "washer": [
+        "washer",
+        "arruela"
+    ],
+
+    "gear": [
+        "gear",
+        "engrenagem"
+    ],
+
+    "shaft": [
+        "shaft",
+        "eixo"
+    ],
+
+    "motor": [
+        "motor",
+        "electric motor",
         "servo",
-        "stepper",
-        "nema"
-    ],
-
-
-    "gear":[
-        "engrenagem",
-        "cog",
-        "transmission gear"
+        "servo motor"
     ]
 }

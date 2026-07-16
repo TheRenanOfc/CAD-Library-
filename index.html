@@ -5,14 +5,15 @@
 
     <meta charset="UTF-8">
 
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>CAD-Library</title>
-
     <meta 
-        name="description"
-        content="CAD-Library - Engineering CAD model search platform."
+        name="viewport" 
+        content="width=device-width, initial-scale=1.0"
     >
+
+    <title>
+        CAD-Library
+    </title>
+
 
     <!-- CSS -->
 
@@ -22,9 +23,10 @@
 
     <link rel="stylesheet" href="css/layout.css">
 
+    <link rel="stylesheet" href="css/components.css">
+
     <link rel="stylesheet" href="css/app.css">
 
-    <link rel="stylesheet" href="css/components.css">
 
 </head>
 
@@ -34,90 +36,13 @@
 
 <header id="header">
 
+
     <div class="container">
+
 
         <h1>
             CAD-Library
         </h1>
-
-        <p>
-            Engineering CAD Search Platform
-        </p>
-
-    </div>
-
-</header>
-
-
-
-<main>
-
-
-<div class="container main-layout">
-
-
-    <!-- SIDEBAR -->
-
-    <aside id="sidebar">
-
-
-        <section>
-
-            <h2>
-                Categories
-            </h2>
-
-            <div id="category-list"></div>
-
-        </section>
-
-
-
-        <section>
-
-            <h2>
-                Manufacturers
-            </h2>
-
-            <div id="manufacturer-list"></div>
-
-        </section>
-
-
-
-        <section>
-
-            <h2>
-                Sources
-            </h2>
-
-            <div id="source-list"></div>
-
-        </section>
-
-
-
-        <section>
-
-            <h2>
-                Formats
-            </h2>
-
-            <div id="format-list"></div>
-
-        </section>
-
-
-    </aside>
-
-
-
-
-    <!-- CONTENT -->
-
-
-    <section id="content">
-
 
 
         <div id="toolbar">
@@ -127,12 +52,11 @@
 
                 id="search-input"
 
-                type="search"
+                type="text"
 
                 placeholder="Search CAD models..."
 
             >
-
 
 
             <button id="clear-search">
@@ -142,11 +66,13 @@
             </button>
 
 
+            <div
+                id="autocomplete-list"
+                class="autocomplete-list">
+            </div>
+
 
         </div>
-
-
-
 
 
         <div id="status">
@@ -162,7 +88,82 @@
         </div>
 
 
+    </div>
 
+
+</header>
+
+
+
+
+
+<div class="container">
+
+
+<main class="main-layout">
+
+
+    <aside id="sidebar">
+
+
+        <section>
+
+            <h2>
+                Categories
+            </h2>
+
+
+            <div id="category-list"></div>
+
+        </section>
+
+
+
+        <section>
+
+            <h2>
+                Manufacturers
+            </h2>
+
+
+            <div id="manufacturer-list"></div>
+
+        </section>
+
+
+
+        <section>
+
+            <h2>
+                Sources
+            </h2>
+
+
+            <div id="source-list"></div>
+
+        </section>
+
+
+
+        <section>
+
+            <h2>
+                Formats
+            </h2>
+
+
+            <div id="format-list"></div>
+
+        </section>
+
+
+    </aside>
+
+
+
+
+
+    <section id="content">
 
 
         <section id="results">
@@ -171,63 +172,248 @@
         </section>
 
 
-
     </section>
 
+    <div id="pagination">
+
+    <button id="prev-page">
+
+        Previous
+
+    </button>
+
+    <span id="page-number">
+
+        1
+
+    </span>
+
+    <button id="next-page">
+
+        Next
+
+    </button>
+
+</div>
+
+    <section id="model-view">
+
+    <div id="cad-viewer">
+
+    <div class="viewer-placeholder">
+
+        CAD Viewer
+
+    </div>
+
+</div>
+
+    <h2>Select a model</h2>
+
+    <p>
+
+        Click a model card to see detailed information.
+
+    </p>
+
+</section>
+
+    <section>
+
+<h2>
+Material
+</h2>
+
+<div id="material-list"></div>
+
+</section>
+
+
+
+<section>
+
+<h2>
+Standard
+</h2>
+
+<div id="standard-list"></div>
+
+</section>
+
+
+
+<section>
+
+<h2>
+CAD Software
+</h2>
+
+<div id="software-list"></div>
+
+</section>
+
+</main>
 
 
 </div>
 
 
-</main>
 
 
 
 
 <footer id="footer">
 
+    <div class="container">
 
-<div class="container">
+        CAD-Library
 
-
-<p>
-
-CAD-Library © 2026
-
-</p>
-
-
-<p>
-
-Indexes public CAD resources and redirects users to original sources.
-
-</p>
-
-
-</div>
-
+    </div>
 
 </footer>
 
+
+
+
+
+<!-- CORE -->
+
 <script src="js/core/config.js"></script>
+
 <script src="js/core/state.js"></script>
+
 <script src="js/core/loader.js"></script>
+
+<script src="js/core/metadata.js"></script>
+
+<script src="js/core/favorites.js"></script>
+
+<script src="js/core/comparison.js"></script>
+
+<script src="js/core/pagination.js"></script>
+
+<script src="js/core/debounce.js"></script>
+
 <script src="js/core/databaseValidator.js"></script>
 
 
-<script src="js/search/ranking.js"></script>
+
+
+<!-- SEARCH -->
+
 <script src="js/search/aliases.js"></script>
+
+<script src="js/search/highlight.js"></script>
+
+<script src="js/search/autocomplete.js"></script>
+
+<script src="js/search/fuzzy.js"></script>
+
+<script src="js/search/vocabulary.js"></script>
+
 <script src="js/search/searchEngine.js"></script>
+
 <script src="js/search/filters.js"></script>
 
+<script src="js/search/ranking.js"></script>
+
+
+
+
+<!-- UI -->
 
 <script src="js/ui/cards.js"></script>
+
 <script src="js/ui/renderer.js"></script>
+
+<script src="js/ui/autocomplete.js"></script>
+
 <script src="js/ui/sidebar.js"></script>
+
 <script src="js/ui/toolbar.js"></script>
 
+<script src="js/ui/modelViewer.js"></script>
+
+<!-- VIEWER -->
+
+<script src="https://unpkg.com/three@0.179.1/build/three.min.js"></script>
+
+<script src="https://unpkg.com/three@0.179.1/examples/js/controls/OrbitControls.js"></script>
+
+<script src="js/viewer/viewer.js"></script>
+
+<!-- APP -->
 
 <script src="js/core/app.js"></script>
+
+
+<div id="viewer-modal" class="viewer-hidden">
+
+    <div id="viewer-window">
+
+        <header id="viewer-header">
+
+            <h2 id="viewer-title">
+
+                CAD Viewer
+
+            </h2>
+
+            <button id="viewer-close">
+
+                ✕
+
+            </button>
+
+        </header>
+
+        <div id="model-view">
+
+        </div>
+
+        <footer id="viewer-toolbar">
+
+            <button id="viewer-reset">
+
+                Reset View
+
+            </button>
+
+            <button id="viewer-wireframe">
+
+                Wireframe
+
+            </button>
+
+            <button id="viewer-grid">
+
+                Grid
+
+            </button>
+
+            <button id="viewer-info">
+
+                Info
+
+            </button>
+
+            <button id="viewer-download">
+
+                Download
+
+            </button>
+
+            <button id="viewer-source">
+
+                Open Source
+
+            </button>
+
+        </footer>
+
+    </div>
+
+</div>
 
 </body>
 

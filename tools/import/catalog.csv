@@ -1,0 +1,4 @@
+id,name,category,manufacturer,material,standard,url
+bearing-001,SKF Bearing 6205,bearing,SKF,Chrome Steel,DIN 625,https://example.com/6205
+bearing-002,FAG Bearing 6206,bearing,FAG,Chrome Steel,DIN 625,https://example.com/6206
+gear-001,Steel Gear M2,gear,Generic,Carbon Steel,ISO 15,https://example.com/gear1

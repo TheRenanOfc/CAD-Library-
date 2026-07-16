@@ -5,9 +5,22 @@ Database Builder
 =========================================
 */
 
+import {
+    validateDatabase
+}
+from "./validator.js";
+
+import {
+    fetchModels as fetchCSV
+}
+from "./sources/csvImporter.js";
 
 import fs from "fs-extra";
 
+import {
+    fetchModels as fetchDemo
+}
+from "./sources/demoGenerator.js";
 
 import {
     normalizeModel
@@ -169,9 +182,13 @@ async function buildDatabase(){
 
     );
 
+    addModels(
+    await fetchDemo()
+);
 
-
-
+    addModels(
+    await fetchCSV()
+);
 
 
     /*
@@ -210,7 +227,9 @@ async function buildDatabase(){
     );
 
 
-
+    validateDatabase(
+    orderedDatabase
+);
 
 
 

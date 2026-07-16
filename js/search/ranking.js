@@ -1,165 +1,9 @@
 /*
 =========================================
 CAD-Library
-Smart Ranking Engine
+Ranking Engine v2
 =========================================
 */
-
-
-function calculateScore(
-    model,
-    query
-){
-
-
-    let score = 0;
-
-
-    if(!query)
-        return score;
-
-
-
-const queries =
-window.expandQuery
-?
-window.expandQuery(query)
-:
-[
-query.toLowerCase()
-];
-
-
-
-    const name =
-        (model.name || "")
-        .toLowerCase();
-
-
-
-    const category =
-        (model.category || "")
-        .toLowerCase();
-
-
-
-    const manufacturer =
-        (model.manufacturer || "")
-        .toLowerCase();
-
-
-
-    const description =
-        (model.description || "")
-        .toLowerCase();
-
-
-
-    const tags =
-        (model.tags || [])
-        .join(" ")
-        .toLowerCase();
-
-
-
-
-    /*
-    =========================
-    Nome
-    =========================
-    */
-
-
-    if(
-        name.includes(search)
-    ){
-
-        score += 50;
-
-    }
-
-
-
-
-    /*
-    =========================
-    Tags
-    =========================
-    */
-
-
-    if(
-        tags.includes(search)
-    ){
-
-        score += 30;
-
-    }
-
-
-
-
-    /*
-    =========================
-    Fabricante
-    =========================
-    */
-
-
-    if(
-        manufacturer.includes(search)
-    ){
-
-        score += 25;
-
-    }
-
-
-
-
-    /*
-    =========================
-    Categoria
-    =========================
-    */
-
-
-    if(
-        category.includes(search)
-    ){
-
-        score += 15;
-
-    }
-
-
-
-
-    /*
-    =========================
-    Descrição
-    =========================
-    */
-
-
-    if(
-        description.includes(search)
-    ){
-
-        score += 10;
-
-    }
-
-
-
-    return score;
-
-
-}
-
-
-
-
 
 
 function rankResults(
@@ -168,42 +12,152 @@ function rankResults(
 ){
 
 
+    if(
+        !query ||
+        query.trim()===""
+    ){
+
+        return models;
+
+    }
+
+
+
+    const terms =
+
+        query
+
+        .toLowerCase()
+
+        .split(/\s+/)
+
+        .filter(Boolean);
+
+
+
+
     return models
 
     .map(model=>{
 
 
+        let score = 0;
+
+
+
+        const name =
+            model.name
+            ?.toLowerCase()
+            || "";
+
+
+
+        const category =
+            model.category
+            ?.toLowerCase()
+            || "";
+
+
+
+        const manufacturer =
+            model.manufacturer
+            ?.toLowerCase()
+            || "";
+
+
+
+        const tags =
+            (model.tags || [])
+            .join(" ")
+            .toLowerCase();
+
+
+
+        const description =
+            model.description
+            ?.toLowerCase()
+            || "";
+
+
+
+
+        terms.forEach(term=>{
+
+
+            if(name.includes(term)){
+
+                score += 100;
+
+            }
+
+
+
+            if(category.includes(term)){
+
+                score += 40;
+
+            }
+
+
+
+            if(manufacturer.includes(term)){
+
+                score += 30;
+
+            }
+
+
+
+            if(tags.includes(term)){
+
+                score += 20;
+
+            }
+
+
+
+            if(description.includes(term)){
+
+                score += 10;
+
+            }
+
+
+
+        });
+
+
+
+
         return {
 
+            model,
 
-            ...model,
-
-
-            score:
-
-            calculateScore(
-                model,
-                query
-            )
-
+            score
 
         };
 
 
     })
 
-
     .sort(
 
         (a,b)=>
 
-        b.score -
+            b.score-a.score
 
-        a.score
+    )
+
+    .map(item=>
+
+        item.model
 
     );
 
 
 }
 
-window.rankResults = rankResults;
+
+
+window.rankResults =
+    rankResults;

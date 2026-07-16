@@ -12,21 +12,27 @@ async function loadDatabase(){
     try{
 
 
-        /*
-        ============================
-        MODELS
-        ============================
-        */
-
-
         const modelsResponse =
-        await fetch(
-            "./database/models.json"
-        );
+            await fetch(
+                "./database/models.json"
+            );
 
 
         const models =
-        await modelsResponse.json();
+            await modelsResponse.json();
+
+
+
+
+        const indexResponse =
+            await fetch(
+                "./database/search-index.json"
+            );
+
+
+        const searchIndex =
+            await indexResponse.json();
+
 
 
 
@@ -36,62 +42,20 @@ async function loadDatabase(){
         );
 
 
-
-        if(window.setModels){
-
-            window.setModels(
-                models
-            );
-
-        }
+        console.log(
+            "Search index loaded",
+            searchIndex
+        );
 
 
 
-        if(window.state){
-
-            window.state.models =
+        window.state.models =
             models;
 
-        }
 
 
-
-
-
-        /*
-        ============================
-        ALIASES
-        ============================
-        */
-
-
-        const aliasesResponse =
-        await fetch(
-            "./database/aliases.json"
-        );
-
-
-        const aliases =
-        await aliasesResponse.json();
-
-
-
-        console.log(
-            "CAD aliases loaded",
-            aliases
-        );
-
-
-
-        if(window.setAliases){
-
-            window.setAliases(
-                aliases
-            );
-
-        }
-
-
+        window.state.searchIndex =
+            searchIndex;
 
 
 
@@ -120,4 +84,5 @@ async function loadDatabase(){
 
 
 
-window.loadDatabase = loadDatabase;
+window.loadDatabase =
+    loadDatabase;

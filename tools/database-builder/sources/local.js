@@ -14,28 +14,37 @@ export async function fetchModels(){
 
         {
 
-            id:"test-model-001",
+
+            id:
+            "test-model-001",
+
+
 
             name:
             "Generic Test Bearing",
+
 
 
             category:
             "bearing",
 
 
+
             manufacturer:
             "generic",
+
 
 
             source:
             "local",
 
 
+
             formats:
             [
                 "STEP"
             ],
+
 
 
             tags:
@@ -45,16 +54,83 @@ export async function fetchModels(){
             ],
 
 
+
             description:
             "Local test CAD model.",
+
 
 
             url:
             "https://example.com",
 
 
+
             license:
-            "unknown"
+            "unknown",
+
+
+
+            standard:
+            "DIN 625",
+
+
+
+            material:
+            "Chrome Steel",
+
+
+
+            dimensions:
+            {
+
+
+                innerDiameter:
+                "25mm",
+
+
+
+                outerDiameter:
+                "52mm",
+
+
+
+                width:
+                "15mm"
+
+
+
+            },
+
+
+
+            cad:
+            {
+
+
+                software:
+                [
+
+                    "SolidWorks",
+
+                    "Fusion360"
+
+                ],
+
+
+
+                formats:
+                [
+
+                    "STEP",
+
+                    "IGES"
+
+                ]
+
+
+
+            }
+
 
 
         }

@@ -268,3 +268,182 @@ ACTIVE FILTER
 
 
 }
+
+.autocomplete-list{
+
+    position:absolute;
+
+    width:100%;
+
+    background:white;
+
+    border:1px solid #ddd;
+
+    border-top:none;
+
+    z-index:1000;
+
+    max-height:260px;
+
+    overflow-y:auto;
+
+    display:none;
+
+}
+
+.autocomplete-item{
+
+    padding:10px;
+
+    cursor:pointer;
+
+}
+
+.autocomplete-item:hover{
+
+    background:#f3f3f3;
+
+}
+
+.autocomplete-list{
+
+    position:absolute;
+    width:100%;
+    background:white;
+    border:1px solid #ddd;
+
+}
+
+#model-view{
+
+    margin-top:30px;
+
+    padding:25px;
+
+    background:var(--surface);
+
+    border:1px solid var(--border);
+
+    border-radius:var(--radius);
+
+    box-shadow:var(--shadow);
+
+}
+
+#model-view h2{
+
+    margin-bottom:15px;
+
+}
+
+#model-view p{
+
+    margin-bottom:10px;
+
+    line-height:1.5;
+
+}
+
+#cad-viewer{
+
+    width:100%;
+
+    height:420px;
+
+    margin-bottom:25px;
+
+    border:1px solid var(--border);
+
+    border-radius:var(--radius);
+
+    overflow:hidden;
+
+    background:#f7f9fc;
+
+}
+
+.viewer-placeholder{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    width:100%;
+
+    height:100%;
+
+    color:#7a7a7a;
+
+    font-size:1.1rem;
+
+}
+
+.favorite-button{
+
+    align-self:flex-end;
+
+    background:none;
+
+    border:none;
+
+    font-size:1.4rem;
+
+    cursor:pointer;
+
+    color:#f2b600;
+
+}
+
+.favorite-button:hover{
+
+    transform:scale(1.1);
+
+}
+
+#comparison{
+
+    margin-top:30px;
+
+    display:grid;
+
+    grid-template-columns:
+
+        repeat(2,1fr);
+
+    gap:20px;
+
+}
+
+.compare-card{
+
+    background:var(--surface);
+
+    border:1px solid var(--border);
+
+    border-radius:var(--radius);
+
+    padding:20px;
+
+    box-shadow:var(--shadow);
+
+}
+
+.compare-button{
+
+    margin-top:10px;
+
+    padding:8px 12px;
+
+    border:none;
+
+    border-radius:8px;
+
+    cursor:pointer;
+
+    background:var(--primary);
+
+    color:white;
+
+}

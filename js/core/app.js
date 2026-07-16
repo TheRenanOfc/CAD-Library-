@@ -1,38 +1,49 @@
-async function startApplication(){
+/*
+=========================================
+CAD-Library
+Application Bootstrap
+=========================================
+*/
 
+async function startApplication(){
 
     console.log(
         "Starting CAD-Library..."
     );
 
-
     await loadDatabase();
 
-
+    extractMetadata();
 
     renderModels(
-        STATE.models
+        window.state.models
     );
 
+    if(window.renderSidebar){
 
-    renderSidebar();
+        renderSidebar();
 
+    }
 
-    initializeToolbar();
+    if(window.initializeToolbar){
 
+        initializeToolbar();
+        initializePagination();
+        initializeViewer();
+    }
 
-    updateResultCount(
-        STATE.models.length
-    );
+    if(window.updateResultCount){
 
+        updateResultCount(
+            window.state.models.length
+        );
+
+    }
 
     console.log(
         "Application ready."
     );
 
-
 }
-
-
 
 startApplication();

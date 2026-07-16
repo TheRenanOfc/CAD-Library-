@@ -1,12 +1,12 @@
 /*
 =========================================
 CAD-Library
-Data Normalizer
+Model Normalizer
 =========================================
 */
 
 
-function normalizeModel(raw){
+export function normalizeModel(model){
 
 
 
@@ -14,67 +14,87 @@ function normalizeModel(raw){
 
 
         id:
-
-        raw.id || crypto.randomUUID(),
+        model.id || null,
 
 
 
         name:
-
-        raw.name || "Unnamed CAD Model",
+        model.name || "Unknown",
 
 
 
         category:
-
-        raw.category || "unknown",
+        model.category || "unknown",
 
 
 
         manufacturer:
-
-        raw.manufacturer || "unknown",
+        model.manufacturer || "unknown",
 
 
 
         source:
-
-        raw.source || "unknown",
+        model.source || "unknown",
 
 
 
         formats:
-
-        raw.formats || [],
+        model.formats || [],
 
 
 
         tags:
-
-        raw.tags || [],
+        model.tags || [],
 
 
 
         description:
-
-        raw.description || "",
+        model.description || "",
 
 
 
         url:
-
-        raw.url || "",
+        model.url || "",
 
 
 
         license:
+        model.license || "unknown",
 
-        raw.license || "unknown",
+
+
+        standard:
+        model.standard || null,
+
+
+
+        material:
+        model.material || null,
+
+
+
+        dimensions:
+        model.dimensions || {},
+
+
+
+        cad:
+        model.cad || {
+
+
+            software:
+            [],
+
+
+            formats:
+            []
+
+
+        },
 
 
 
         updated:
-
         new Date()
         .toISOString()
         .split("T")[0]
@@ -84,7 +104,3 @@ function normalizeModel(raw){
 
 
 }
-
-export {
-    normalizeModel
-};

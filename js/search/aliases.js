@@ -1,86 +1,38 @@
 /*
 =========================================
 CAD-Library
-CAD Alias System
+Aliases Manager
 =========================================
 */
 
-
 let aliases = {};
 
-
-
-
-
-function setAliases(data){
-
+window.setAliases = function(data){
     aliases = data || {};
+};
 
-}
+window.expandQuery = function(query){
 
+    const words = query
+        .toLowerCase()
+        .split(/\s+/);
 
+    const expanded = new Set(words);
 
+    words.forEach(word=>{
 
+        Object.values(aliases).forEach(group=>{
 
-function expandQuery(query){
+            if(group.includes(word)){
 
+                group.forEach(alias=>expanded.add(alias));
 
-    const text =
-    query
-    .toLowerCase();
+            }
 
-
-
-    let expanded = [
-        text
-    ];
-
-
-
-    Object.keys(aliases)
-
-    .forEach(key=>{
-
-
-        const terms =
-        aliases[key];
-
-
-
-        if(
-            terms.includes(text)
-            ||
-            key === text
-        ){
-
-
-            expanded.push(
-                key
-            );
-
-
-            expanded.push(
-                ...terms
-            );
-
-
-        }
-
+        });
 
     });
 
+    return [...expanded];
 
-
-    return expanded;
-
-
-}
-
-
-
-
-
-
-window.setAliases = setAliases;
-
-window.expandQuery = expandQuery;
+};
