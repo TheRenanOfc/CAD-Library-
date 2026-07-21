@@ -5,49 +5,48 @@ Renderer
 =========================================
 */
 
-
 function renderModels(models){
-
 
     const container =
         document.getElementById(
             "results"
         );
 
-
+    if(!container){
+        return;
+    }
 
     container.innerHTML = "";
 
-
-
-    if(models.length === 0){
-
+    if(!models || models.length===0){
 
         container.innerHTML = `
 
-        <p>
-            No models found.
-        </p>
+            <div class="no-results">
+
+                <h3>No models found</h3>
+
+                <p>
+                    Try another keyword or remove some filters.
+                </p>
+
+            </div>
 
         `;
-
 
         return;
 
     }
 
-
-
     models.forEach(model=>{
-
 
         container.appendChild(
             createModelCard(model)
         );
 
-
     });
 
-
-
 }
+
+window.renderModels =
+    renderModels;

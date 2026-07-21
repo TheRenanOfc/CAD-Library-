@@ -22,22 +22,37 @@ function initializeToolbar(){
 
 
 
-    input.addEventListener(
-        "input",
-        event=>{
+const debouncedSearch = debounce(
 
+    value=>{
 
-            STATE.search =
-                event.target.value;
+        window.state.search = value;
 
+        window.state.currentPage = 1;
 
+        updateSearchResults();
 
-            updateSearchResults();
+    },
 
+    250
 
-        }
-    );
+);
 
+input.addEventListener(
+
+    "input",
+
+    event=>{
+
+        debouncedSearch(
+
+            event.target.value
+
+        );
+
+    }
+
+);
 
 
 
@@ -50,7 +65,14 @@ function initializeToolbar(){
             input.value = "";
 
 
-            STATE.search = "";
+            window.state.search = "";
+
+
+            if(window.renderSuggestions){
+
+                window.renderSuggestions([]);
+
+            }
 
 
             updateSearchResults();
@@ -60,8 +82,8 @@ function initializeToolbar(){
     );
 
 
-}
 
+}
 
 
 
@@ -71,7 +93,7 @@ function updateSearchResults(){
 
     let results =
         searchModels(
-            STATE.search
+            window.state.search
         );
 
 
@@ -86,23 +108,24 @@ function updateSearchResults(){
     results =
         rankResults(
             results,
-            STATE.search
+            window.state.search
         );
 
 
 
-    renderModels(
-        results
-    );
+   const total = results.length;
 
+results = paginate(results);
 
+renderModels(results);
 
-    updateResultCount(
-        results.length
-    );
+updateResultCount(total);
 
 
 }
+
+
+
 
 function updateResultCount(total){
 
@@ -111,6 +134,7 @@ function updateResultCount(total){
         document.getElementById(
             "result-count"
         );
+
 
 
     if(counter){
@@ -124,3 +148,16 @@ function updateResultCount(total){
 
 
 }
+
+
+
+window.initializeToolbar =
+    initializeToolbar;
+
+
+window.updateSearchResults =
+    updateSearchResults;
+
+
+window.updateResultCount =
+    updateResultCount;

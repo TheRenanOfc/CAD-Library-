@@ -5,247 +5,213 @@ Sidebar Filters
 =========================================
 */
 
-
-function createFilterButton(
-    type,
-    id,
-    name
-){
-
+function createFilterButton(type, id, name){
 
     const button =
         document.createElement("button");
 
-
-
     button.textContent = name;
 
-
-
     button.dataset.type = type;
-
     button.dataset.value = id;
 
+    button.addEventListener("click", ()=>{
 
+        toggleFilter(type, id);
 
-    button.addEventListener(
-        "click",
-        ()=>{
+        updateSearchResults();
 
+        updateActiveFilters();
 
-            toggleFilter(
-                type,
-                id
-            );
-
-
-            updateSearchResults();
-
-
-            updateActiveFilters();
-
-
-        }
-    );
-
-
+    });
 
     return button;
 
-
 }
 
 
 
+function toggleFilter(type, value){
 
-function toggleFilter(
-    type,
-    value
-){
+    if(window.state.filters[type] === value){
 
+        window.state.filters[type] = null;
 
-    if(
-        STATE.filters[type] === value
-    ){
+    }else{
 
-
-        STATE.filters[type] = null;
-
+        window.state.filters[type] = value;
 
     }
-
-    else{
-
-
-        STATE.filters[type] = value;
-
-
-    }
-
 
 }
-
-
 
 
 
 function updateActiveFilters(){
 
-
     document
+        .querySelectorAll("#sidebar button")
+        .forEach(button=>{
 
-    .querySelectorAll(
-        "#sidebar button"
-    )
+            const active =
+                window.state.filters[
+                    button.dataset.type
+                ] === button.dataset.value;
 
-    .forEach(button=>{
+            button.classList.toggle(
+                "active-filter",
+                active
+            );
 
-
-        const active =
-
-            STATE.filters[
-                button.dataset.type
-            ]
-            ===
-            button.dataset.value;
-
-
-
-        button.classList.toggle(
-            "active-filter",
-            active
-        );
-
-
-    });
-
+        });
 
 }
 
 
+
+function renderFilterGroup(containerId, items, type){
+
+    const container =
+        document.getElementById(containerId);
+
+    if(!container || !items){
+        return;
+    }
+
+    container.innerHTML = "";
+
+    items.forEach(item=>{
+
+        container.appendChild(
+
+            createFilterButton(
+                type,
+                item.id,
+                item.name
+            )
+
+        );
+
+    });
+
+}
 
 
 
 function renderSidebar(){
 
+    renderFilterGroup(
+        "category-list",
+        window.state.categories,
+        "category"
+    );
 
-    const category =
-        document.getElementById(
-            "category-list"
-        );
+    renderFilterGroup(
+        "manufacturer-list",
+        window.state.manufacturers,
+        "manufacturer"
+    );
 
+    renderFilterGroup(
+        "source-list",
+        window.state.sources,
+        "source"
+    );
 
-    STATE.categories.forEach(item=>{
+    renderFilterGroup(
+        "format-list",
+        window.state.formats,
+        "format"
+    );
 
+const materials =
+document.getElementById(
+    "material-list"
+);
 
-        category.appendChild(
 
-            createFilterButton(
+window.state.materials.forEach(item=>{
 
-                "category",
 
-                item.id,
+    materials.appendChild(
 
-                item.name
+        createFilterButton(
 
-            )
+            "material",
 
-        );
+            item.id,
 
+            item.name
 
-    });
+        )
 
+    );
 
 
+});
 
-    const manufacturers =
-        document.getElementById(
-            "manufacturer-list"
-        );
 
 
 
-    STATE.manufacturers.forEach(item=>{
 
+const standards =
+document.getElementById(
+    "standard-list"
+);
 
-        manufacturers.appendChild(
 
-            createFilterButton(
+window.state.standards.forEach(item=>{
 
-                "manufacturer",
 
-                item.id,
+    standards.appendChild(
 
-                item.name
+        createFilterButton(
 
-            )
+            "standard",
 
-        );
+            item.id,
 
+            item.name
 
-    });
+        )
 
+    );
 
 
+});
 
-    const sources =
-        document.getElementById(
-            "source-list"
-        );
 
 
 
-    STATE.sources.forEach(item=>{
 
+const softwares =
+document.getElementById(
+    "software-list"
+);
 
-        sources.appendChild(
 
-            createFilterButton(
+window.state.software.forEach(item=>{
 
-                "source",
 
-                item.id,
+    softwares.appendChild(
 
-                item.name
+        createFilterButton(
 
-            )
+            "software",
 
-        );
+            item.id,
 
+            item.name
 
-    });
+        )
 
+    );
 
 
-
-
-    const formats =
-        document.getElementById(
-            "format-list"
-        );
-
-
-
-    STATE.formats.forEach(item=>{
-
-
-        formats.appendChild(
-
-            createFilterButton(
-
-                "format",
-
-                item.id,
-
-                item.name
-
-            )
-
-        );
-
-
-    });
-
-
-
+});
 }
+
+
+
+window.renderSidebar =
+    renderSidebar;
